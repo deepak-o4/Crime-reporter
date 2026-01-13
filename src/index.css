@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto:wght@300;700&family=Oswald:wght@700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes bgPan {
+	0% { transform: scale(1) translateX(0); }
+	100% { transform: scale(1.05) translateX(-30px); }
+}
+.animate-bg-pan { animation: bgPan 20s linear infinite alternate; }
+
+@keyframes bounce {
+	0%, 100% { transform: translateY(0); }
+	50% { transform: translateY(-12px); }
+}
+.animate-bounce-slow { animation: bounce 2.5s infinite; }
+
+.animate-fade-in-slow { animation: fadeIn 2s ease; }
+
+@keyframes slideUp {
+	from { opacity: 0; transform: translateY(40px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+.animate-slide-up { animation: slideUp 1.2s cubic-bezier(.4,0,.2,1); }
+
+:root {
+	--font-primary: 'Montserrat', sans-serif;
+	--font-secondary: 'Roboto', sans-serif;
+	--font-display: 'Oswald', sans-serif;
+}
+
+.font-primary { font-family: var(--font-primary), sans-serif; }
+.font-secondary { font-family: var(--font-secondary), sans-serif; }
+.font-display { font-family: var(--font-display), sans-serif; }
+
+@keyframes fadeIn {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+.animate-fade-in {
+	animation: fadeIn 1s ease;
+}
+
+@keyframes gradientMove {
+	0% { background-position: 0% 50%; }
+	100% { background-position: 100% 50%; }
+}
+.animate-gradient-move {
+	background-size: 200% 200%;
+	animation: gradientMove 3s linear infinite;
+}
+
+@keyframes spin {
+	100% { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+	animation: spin 3s linear infinite;
+}
